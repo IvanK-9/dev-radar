@@ -14,6 +14,7 @@
 - **utbnord-incident-report** `(HTML, JS, GitHub Pages)` — мультиязычный веб-отчёт об инцидентах/tillbud по стандартам SAM (`IvanK-9/utbnord-incident-report`).
 - **grimoire** `(React 19, Vite, Tailwind v4)` — Pocket Grimoire MVP для *Blood on the Clocktower* (`IvanK-9/grimoire`).
 - **portfolio** `(React, Vite, Tailwind)` — сайт-портфолио разработчика на GitHub Pages (`scratch/ivan-portfolio` → `IvanK-9/portfolio`).
+- **ivans-photo-archive** `(Python, NTFS MFT, Markdown)` — архитектура, методология и инструментарий безопасного упорядочивания 3.7 ТБ фотоархива (Zero-Disk-Load) (`IvanK-9/ivans-photo-archive`).
 
 ### На паузе / Поддержка
 - **tunnelbana3d** `(C# / .NET 9, PostGIS, SignalR, R3F)` — 3D-карта метро Стокгольма (`scratch/StockholmMetro3D` → `IvanK-9/tunnelbana3d`).
