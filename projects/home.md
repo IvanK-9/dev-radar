@@ -36,7 +36,8 @@
 
 ## 1. Gemini (Идеи)
 <!-- Сюда попадают концепты из Google Gemini до создания папки кода -->
-- [ ] 
+- [ ] **gphotos-verifier** `(Python, Google Takeout / JSON)` — сверка локального фотоархива с Google Фото без официального API | шаг: изучить структуру JSON-метаданных в Google Takeout
+- [ ] **home-tv-channel** `(Python, VLC / HLS, Android TV)` — фоновый видеоканал из домашних видеороликов для проектора Dangbei Atom | шаг: собрать индекс видеофайлов архива и протестировать стриминг на Android TV 
 
 ---
 
