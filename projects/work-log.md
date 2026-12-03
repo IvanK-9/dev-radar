@@ -1,6 +1,22 @@
 ﻿# Work Log
 <!-- One entry per finished ticket, newest first. Structure only: no names of company, services, repos, people, tickets, hosts or data. Sensitive names -> XXX. -->
 
+## 2026-12-03 · Build a local end-to-end test stand for microservices
+- **Problem:** A permission change had to be verified end to end across two web apps and several backend services, but there was no local environment; two downstream services were not accessible, and external partner integrations must never be called from a dev machine.
+- **Flow:** customer web app + back-office web app → main backend → (lookup service in mock mode, rules service with a test profile, accounting service) + HTTP stubs for the two unavailable services; one Postgres container per service; the role of the single local dev user switched in the DB; scripted HTTP checks per role.
+- **Patterns:** Service virtualization (HTTP stubs with a request journal), Mock providers behind a config flag, Deterministic mock profiles per test ID, Test data from an official public test-ID list, Local-only files via git exclude, Run configurations as files, Scripted acceptance checks.
+- **Stack:** Docker, Docker Compose, WireMock, PostgreSQL, Liquibase, Spring Boot, Maven, OpenAPI Generator, Lombok, IntelliJ IDEA, Next.js, PowerShell.
+- **Difficulties:** Port collisions between per-service DB containers; generated sources not produced by the IDE build; an older OpenAPI generator failing on a 3.1 spec with a Windows path; a wrong JDK in one project breaking Lombok; an existing mock returned data that overwrote another provider's data; a rule rejected a test person (wrong test ID picked); a cookie-consent blocker hid an embedded iframe; a script bug sent every request as GET; one page still fails locally (open).
+- **Learned:** Read the business rules before choosing test data. A mock must return only what the real provider returns, or later merges overwrite good data. When annotation processing fails, check the IDE project SDK first. Look at a test script's raw output before trusting its result codes. Keep local-only files out of git with .git/info/exclude and keep a patch copy of local code changes.
+
+## 2026-12-02 · Restrict financial write operations to the top staff role
+- **Problem:** Right after a restricted staff role was added, the lead decided that every operation that changes financial balances must be allowed only to the highest staff role, not to the regular one. Some of these endpoints were guarded by a deny rule for one role, others had no guard at all.
+- **Flow:** back-office UI (one control became top-role-only) → backend REST API (method-level authorization on about a dozen write endpoints across several controllers) → downstream services. Separate review session: diff → checklist against the spec → fixes (docs only) → quality gate → status.
+- **Patterns:** Allow-list for high-risk operations (switch from a deny rule), Method-level authorization, Defense in depth, Review in a separate session with fresh context, Spec-first (rule + acceptance criteria), Decision log, Open-question register.
+- **Stack:** Java 21, Spring Boot, Spring Security, JUnit 5, Mockito, Testcontainers; Next.js, React, TypeScript.
+- **Difficulties:** Listing every mutating operation from the API contract and comparing it with the guards; keeping one group of operations deliberately unchanged; switching deny → allow changes the result for a user who holds two roles; the quality gate was red for pre-existing reasons and for CRLF line endings on a Windows checkout (hash checks); the sandbox shell could not sync git (no credentials).
+- **Learned:** Derive the list of protected operations from the contract (all mutating operations) and diff it against the guards, never from memory. Moving from deny to allow changes semantics for multi-role users, so write that down as a decision. A skipped step or a pre-existing failure means "gate not complete", never green.
+
 ## 2026-11-30 · Fix swapped endpoints in a shared API contract
 - **Problem:** In a contract-first API between two services, two write endpoints had their operations swapped in both copies of the spec. The two errors cancelled out, so it worked by accident, but any direct caller would trigger the opposite operation.
 - **Flow:** back-office UI → service A (REST) → generated client → service B (REST) → domain manager → DB write of a transaction type.
