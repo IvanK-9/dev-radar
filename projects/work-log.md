@@ -16,6 +16,7 @@
 - **Stack:** Java 21, Spring Boot, Spring Security, JUnit 5, Mockito, Testcontainers; Next.js, React, TypeScript.
 - **Difficulties:** Listing every mutating operation from the API contract and comparing it with the guards; keeping one group of operations deliberately unchanged; switching deny → allow changes the result for a user who holds two roles; the quality gate was red for pre-existing reasons and for CRLF line endings on a Windows checkout (hash checks); the sandbox shell could not sync git (no credentials).
 - **Learned:** Derive the list of protected operations from the contract (all mutating operations) and diff it against the guards, never from memory. Moving from deny to allow changes semantics for multi-role users, so write that down as a decision. A skipped step or a pre-existing failure means "gate not complete", never green.
+- **Open risks (verify before closing):** (1) the only visible change takes away a control the regular staff role may use daily; the lead approved it, the people who use it were not asked. (2) A test-only action (forcing a result on mock payments) is now top-role-only, which can block QA on test environments if testers work with the regular role.
 
 ## 2026-11-30 · Fix swapped endpoints in a shared API contract
 - **Problem:** In a contract-first API between two services, two write endpoints had their operations swapped in both copies of the spec. The two errors cancelled out, so it worked by accident, but any direct caller would trigger the opposite operation.
