@@ -1,6 +1,14 @@
 ﻿# Work Log
 <!-- One entry per finished ticket, newest first. Structure only: no names of company, services, repos, people, tickets, hosts or data. Sensitive names -> XXX. -->
 
+## 2026-12-04 · Review a lead's PR: domain events synced to an email service
+- **Problem:** Read a colleague's change that keeps a customer in an external email-marketing list while a record waits for a second party, and takes the customer out of reminder lists. A parallel open PR by the same author rewrote the same listener class, so the two changes no longer fit together.
+- **Flow:** back-office UI → PATCH on the backend → service sets a flag, resets a related status, publishes two domain events → after commit, async listeners → find the external contact → compute lists to add and remove → external REST API.
+- **Patterns:** Domain events, After-commit async listener, State-based handler (read current state, not the event payload), Delta list sync over a set of managed lists, Transactional outbox (exists in the project, not used here), Idempotent handlers.
+- **Stack:** Java 21, Spring Boot, Spring application events, JPA/Hibernate, PostgreSQL, external REST API, MkDocs.
+- **Difficulties:** Telling the PR's own changes from older code in the same file; the "already fixed" version lived in another open PR, not in the one under review; mapping a diff anchor to a file; verifying a docs page about my own role ticket against method-level guards in code.
+- **Learned:** A boxed Boolean in an entity plus a nullable column means an NPE on unboxing; prefer a primitive and NOT NULL. Before reviewing or rebasing, list other open PRs touching the same files. An in-memory async after-commit listener loses work on a restart or a failed call; the project's own rules require an outbox. A backend that accepts only an exact payload needs a check of what the frontend really sends.
+
 ## 2026-12-03 · Build a local end-to-end test stand for microservices
 - **Problem:** A permission change had to be verified end to end across two web apps and several backend services, but there was no local environment; two downstream services were not accessible, and external partner integrations must never be called from a dev machine.
 - **Flow:** customer web app + back-office web app → main backend → (lookup service in mock mode, rules service with a test profile, accounting service) + HTTP stubs for the two unavailable services; one Postgres container per service; the role of the single local dev user switched in the DB; scripted HTTP checks per role.
