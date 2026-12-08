@@ -1,6 +1,15 @@
 ﻿# Work Log
 <!-- One entry per finished ticket, newest first. Structure only: no names of company, services, repos, people, tickets, hosts or data. Sensitive names -> XXX. -->
 
+## 2026-12-07 · Per-request access log with the authenticated user
+- **Problem:** Logs could not answer "which user called which endpoint": platform request logs had no user, the app logged no user ID, and the DB kept no audit trail.
+- **Flow:** request → security filter chain (authentication) → access-log servlet filter registered after it → controller → global exception handler → the filter writes one structured line (user ID, method, path template, status, duration); the user ID also goes into the MDC for the request.
+- **Patterns:** Servlet filter after the security chain, Structured key/value logging, MDC correlation, Data minimisation in logs, Proposal before code (scope agreed in writing), Spin-off ticket for an out-of-scope bug.
+- **Stack:** Java 21, Spring Boot, Spring Security, SLF4J/Logback, Spring Cloud GCP logging, JUnit 5.
+- **Difficulties:** Requests rejected by the security chain never reach a filter placed after it; the usual "current user" helper throws on anonymous paths, so the user is read from the security context directly; scope changed after review (write methods only, lower log level); a test showed unknown paths return 500, which became a separate ticket.
+- **Learned:** A filter's position in the chain decides what it can see. Log an internal ID only, never the body, token or query string (it can carry personal data). Write the proposal and open questions in the ticket before coding, and put newly found bugs in their own ticket instead of widening scope.
+- **Open:** verify the user field in dev logs after deploy; log retention and who may read the logs are not decided.
+
 ## 2026-12-04 · Review a lead's PR: domain events synced to an email service
 - **Problem:** Read a colleague's change that keeps a customer in an external email-marketing list while a record waits for a second party, and takes the customer out of reminder lists. A parallel open PR by the same author rewrote the same listener class, so the two changes no longer fit together.
 - **Flow:** back-office UI → PATCH on the backend → service sets a flag, resets a related status, publishes two domain events → after commit, async listeners → find the external contact → compute lists to add and remove → external REST API.
