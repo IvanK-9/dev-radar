@@ -12,3 +12,7 @@
 - [ ] Request or access logging: internal user ID only; never body, token, name, email or query string. (from 2026-12-07)
 - [ ] New filter or interceptor: where does it sit relative to the security chain, and which requests never reach it? (from 2026-12-07)
 - [ ] Ticket waiting on decisions: before restarting, re-read related tickets closed since you asked; the answers may already be there. (from 2026-12-07)
+- [ ] Ticket with no description: before coding, list 2–3 readings (trigger, recipient, channel, size, risks) and post numbered questions to the lead. (from 2026-12-14)
+- [ ] New kind of notification recipient (staff instead of customer): can the existing pipeline address it, and what does the shared variables object put into the payload automatically? (from 2026-12-14)
+- [ ] Flag set by hand: who or what clears it, and is there an event for the exit? (from 2026-12-14)
+- [ ] Secret spotted in committed config: tell the lead privately, never in the ticket or a log. (from 2026-12-14)

@@ -1,6 +1,15 @@
 ﻿# Work Log
 <!-- One entry per finished ticket, newest first. Structure only: no names of company, services, repos, people, tickets, hosts or data. Sensitive names -> XXX. -->
 
+## 2026-12-14 · Research an underspecified notification ticket
+- **Problem:** A ticket with only a title ("email a staff member when a record waits for a second party") and no description. Goal: map the existing flow and turn the ambiguity into questions before taking it.
+- **Flow:** back-office UI → PATCH → service sets a waiting flag, resets a related status, publishes domain events → after commit, async listeners sync contact lists in an external email-marketing service, whose automations email the customer. Every app-sent email goes to the customer (outbox task → provider template) or to one fixed shared inbox; none goes to a staff user. The record's owner is a nullable many-to-one to the staff user (round-robin or set by booking); the staff email comes from the identity-provider token at first login.
+- **Patterns:** Domain events, Transactional event listener (after commit), Outbox task with retry, Template-based notifications, Options table (trigger / recipient / channel / size / risks) before code.
+- **Stack:** Java 21, Spring Boot, Spring events, JPA, OpenAPI, external email REST API.
+- **Difficulties:** Three readings barely overlap in code (notify on entry, notify on exit, route customer replies to the owner). The flag is cleared only by hand, so "exit" has no event. A known open issue (a self-service save auto-rejects the reset status) collides with the exit reading. The shared notification variables auto-attach full customer data, national ID included, so reusing that path for a staff email would leak it.
+- **Learned:** For an empty ticket, deliver a map, options and numbered questions, not code. Check who the existing pipeline can send to before promising a new recipient. Check what a generic "variables" object serializes into an external call.
+- **Open:** questions drafted for the lead; code not started; a committed secret in config noticed, to raise privately.
+
 ## 2026-12-07 · Per-request access log with the authenticated user
 - **Problem:** Logs could not answer "which user called which endpoint": platform request logs had no user, the app logged no user ID, and the DB kept no audit trail.
 - **Flow:** request → security filter chain (authentication) → access-log servlet filter registered after it → controller → global exception handler → the filter writes one structured line (user ID, method, path template, status, duration); the user ID also goes into the MDC for the request.
