@@ -75,3 +75,19 @@
 - **Stack:** Java 21, Spring Boot 3, Spring Security (OAuth2 resource server), Google Cloud IAP, Liquibase, PostgreSQL, JUnit 5, Testcontainers, Mockito.
 - **Difficulties:** Proving the user row stays unchanged and no external call is made; testing the HTTP status without the cloud profile; noticing that production reads the token from a proxy header, not `Authorization`; migration ID counters colliding across parallel branches; a feature branch whose upstream pointed at main.
 - **Learned:** Put the check before any write or side effect, inside the same transaction; read which token resolver the auto-configuration really registers before writing a security test; a block in the app's DB does not remove access at the proxy layer.
+
+## 2026-12-14 · Bring a reviewed branch up to date without rewriting history
+- **Problem:** A feature branch under review was behind main; a rebase was done locally, but the team rules forbid any force push, so the rebased branch could not be pushed.
+- **Flow:** reset to the remote branch → merge main → resolve conflicts (docs only) → renumber colliding question and bug ids → separate review session → CI.
+- **Patterns:** Merge instead of rebase for shared branches, Fresh-context review, Generated files regenerated instead of hand-merged.
+- **Stack:** Git, Maven, Java 21, Spring Boot, cloud CI, Testcontainers.
+- **Difficulties:** `git rebase` without arguments targets the upstream (the remote copy of the same branch), not main; sequential ids taken in main were merged silently; local test failures came from CRLF snapshots and a private image registry, and one CI run failed on a container start that passed on re-run.
+- **Learned:** Read the repository's agent and git rules before proposing history rewrites; after a merge, check sequential ids and regenerate generated files; separate environment failures from code failures before reacting.
+
+## 2026-12-21 · Research: one id for a whole business operation
+- **Problem:** Trace one business operation across several services when one hop is an hourly batch pull, where the trace id breaks.
+- **Flow:** back office → synchronous call to the payments service → hourly batch pull by the accounting service.
+- **Patterns:** Correlation id carried in data, Per-item MDC in batch jobs, Event journal for audit, Standard tracing with span links.
+- **Stack:** Java 21, Spring Boot, SLF4J/MDC, cloud logging, OpenTelemetry (studied).
+- **Difficulties:** Choosing where the id is born; telling diagnostic tracing apart from a durable business record.
+- **Learned:** An id belongs to the operation, not to an entity; on async hops it must travel in the data; logs expire, so anything needed for long investigations goes to the database.
