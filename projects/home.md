@@ -1,4 +1,4 @@
-﻿# Home Projects
+# Home Projects
 <!-- Цепочка: [1. Gemini (Идеи)] -> [2. Antigravity (Бета)] -> [3. GitHub (Рабочие)] -->
 <!-- Правило без хвостов: 1 проект = 1 строка. При переходе на следующий этап старая строка переносится, не дублируется. -->
 
@@ -31,6 +31,11 @@
 - [ ] **delaunay-portrait** `(Python)` — генератор портретов из триангуляции Делоне | `scratch/delaunay-portrait` | шаг: доделать README/примеры или залить на GitHub.
 - [ ] **artgen-studio** `(Python, HTML)` — эксперименты генеративной графики (`glitch_art`, `quadtree_art`, `wire_art`) | `scratch/artgen-studio` | шаг: отобрать рабочие скрипты и вычистить тестовые PNG/SVG, либо закрыть как эксперимент.
 - [ ] **triage-radar** `(HTML, JSON)` — локальный дашборд триажа (`dashboard_v2.html`, `profile_v2.json`) | `scratch/triage-radar` | шаг: решить, развивать дальше или объединить с `dev-radar`.
+- [ ] **kazak-kecko-minsk** `(Python, HTML/JS, GEDCOM, Markdown)` — доказательное генеалогическое исследование (Казак / Кецко / Евсиевич), интерактивное древо `tree.html`, экспорт `.ged` и пакет для Google Drive | `scratch/kazak-kecko-minsk` | шаг: передать Алёне и отправить архивные запросы (ГАМО, НАРБ, НИАБ).
+- [ ] **bike-route** `(локальный прототип)` — планировщик/анализ веломаршрутов | `scratch/bike-route` | шаг: проверить текущее состояние и решить, публиковать ли на GitHub.
+- [ ] **quant-mvp** `(Python)` — MVP для количественного анализа / трейдинга | `scratch/quant-mvp` | шаг: довести до рабочего прототипа или вынести в отдельный репо.
+- [ ] **rupavati-reviews** `(HTML, JS / данные)` — сборник/интерфейс отзывов для проекта `rupavati` | `scratch/rupavati-reviews` | шаг: при необходимости объединить с `rupavati-preview-7x9k2m`.
+- [ ] **voice-profile-analysis** `(Python)` — анализ голосового профиля | `scratch/voice-profile-analysis` | шаг: оформить README или объединить наработки с `mic-eq`.
 
 ---
 
