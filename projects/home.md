@@ -36,6 +36,7 @@
 - [ ] **quant-mvp** `(Python)` — MVP для количественного анализа / трейдинга | `scratch/quant-mvp` | шаг: довести до рабочего прототипа или вынести в отдельный репо.
 - [ ] **rupavati-reviews** `(HTML, JS / данные)` — сборник/интерфейс отзывов для проекта `rupavati` | `scratch/rupavati-reviews` | шаг: при необходимости объединить с `rupavati-preview-7x9k2m`.
 - [ ] **voice-profile-analysis** `(Python)` — анализ голосового профиля | `scratch/voice-profile-analysis` | шаг: оформить README или объединить наработки с `mic-eq`.
+- [ ] **polska-sub-pipeline** `(Python, faster-whisper, ffmpeg, 9Router, Colab T4)` — генерация и LLM-коррекция субтитров с гибридным ускорением на T4 | `scratch/polska-sub-pipeline` | шаг: создать GitHub-репозиторий и донастроить мягкий VAD против галлюцинаций на музыке.
 
 ---
 
